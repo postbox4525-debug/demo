@@ -1,0 +1,119 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Register | Lab Booking System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{% static 'styles.css' %}" />
+</head>
+<body>
+  <header class="site-header sticky">
+    <div class="container header-inner">
+      <a class="brand" href="{% url 'home' %}">Lab Booking System</a>
+      <nav class="site-nav">
+        <a href="{% url 'home' %}">Home</a>
+        <a href="{% url 'register' %}" class="active">Register</a>
+        <a href="{% url 'login' %}">Login</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="register-page">
+    <section class="register-card" data-animate>
+      <div class="register-card-header">
+        <div>
+          <p class="eyebrow">Create your account</p>
+          <h1>Student Registration</h1>
+        </div>
+      </div>
+
+      <form id="registrationForm" action="{% url 'register' %}" method="post" novalidate>
+        {% csrf_token %}
+        {% if form.non_field_errors %}
+          <div class="feedback" style="margin-bottom:1rem; color:#d1495b;">
+            {{ form.non_field_errors|join:' ' }}
+          </div>
+        {% endif %}
+
+        <div class="form-row">
+          <label for="full_name">Full Name</label>
+          <div class="input-group">
+            <span class="input-icon">👤</span>
+            <input type="text" id="full_name" name="full_name" placeholder="John Doe" value="{{ form.full_name.value|default:'' }}" required />
+          </div>
+          <span class="feedback" id="nameFeedback">{{ form.full_name.errors|join:' ' }}</span>
+        </div>
+
+        <div class="form-row">
+          <label for="email">Email</label>
+          <div class="input-group">
+            <span class="input-icon">✉️</span>
+            <input type="email" id="email" name="email" placeholder="john@example.com" value="{{ form.email.value|default:'' }}" required />
+          </div>
+          <span class="feedback" id="emailFeedback">{{ form.email.errors|join:' ' }}</span>
+        </div>
+
+        <div class="form-row">
+          <label for="phone">Phone Number</label>
+          <div class="input-group">
+            <span class="input-icon">📞</span>
+            <input type="tel" id="phone" name="phone" placeholder="(555) 123-4567" value="{{ form.phone.value|default:'' }}" required />
+          </div>
+          <span class="feedback" id="phoneFeedback">{{ form.phone.errors|join:' ' }}</span>
+        </div>
+
+        <div class="form-row">
+          <label for="department">Department</label>
+          <div class="input-group select-group">
+            <span class="input-icon">🏫</span>
+            <select id="department" name="department" required>
+              <option value="" disabled {% if not form.department.value %}selected{% endif %}>Select Department</option>
+              <option value="computer_science" {% if form.department.value == 'computer_science' %}selected{% endif %}>Computer Science</option>
+              <option value="electronics" {% if form.department.value == 'electronics' %}selected{% endif %}>Electronics</option>
+              <option value="mechanical" {% if form.department.value == 'mechanical' %}selected{% endif %}>Mechanical</option>
+              <option value="biology" {% if form.department.value == 'biology' %}selected{% endif %}>Biology</option>
+            </select>
+          </div>
+          <span class="feedback" id="departmentFeedback">{{ form.department.errors|join:' ' }}</span>
+        </div>
+
+        <div class="form-row password-row">
+          <div>
+            <label for="password">Password</label>
+            <div class="input-group">
+              <span class="input-icon">🔒</span>
+              <input type="password" id="password" name="password" placeholder="Create password" required />
+            </div>
+            <span class="feedback" id="passwordFeedback">{{ form.password.errors|join:' ' }}</span>
+          </div>
+
+          <div>
+            <label for="confirm_password">Confirm Password</label>
+            <div class="input-group">
+              <span class="input-icon">🔒</span>
+              <input type="password" id="confirm_password" name="confirm_password" placeholder="Confirm password" required />
+              <button type="button" class="password-toggle" id="togglePassword">Show</button>
+            </div>
+            <span class="feedback" id="confirmFeedback">{{ form.confirm_password.errors|join:' ' }}</span>
+          </div>
+        </div>
+
+        <button class="btn btn-primary btn-block" type="submit" id="registerBtn">Register</button>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer simple-footer">
+    <div class="container footer-grid">
+      <p>Need help? Email us at <a href="mailto:support@labbookingsystem.com">support@labbookingsystem.com</a></p>
+      <p>© 2026 Lab Booking System</p>
+    </div>
+  </footer>
+
+  <script src="{% static 'script.js' %}"></script>
+</body>
+</html>

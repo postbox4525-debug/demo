@@ -1,0 +1,43 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Book Lab | Lab Booking System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{% static 'styles.css' %}" />
+</head>
+<body>
+  <header class="site-header sticky">
+    <div class="container header-inner">
+      <a class="brand" href="{% url 'home' %}">Lab Booking System</a>
+      <nav class="site-nav">
+        <a href="{% url 'home' %}">Home</a>
+        <a href="{% url 'register' %}">Register</a>
+        <a href="{% url 'login' %}">Login</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="register-page">
+    <section class="register-card" data-animate>
+      <div class="register-card-header">
+        <p class="eyebrow">Reserve your seat</p>
+        <h1>Book a lab session</h1>
+      </div>
+      <p style="color: var(--muted);">This is a placeholder for the lab booking workflow. Integrate your availability and booking logic in the Django view.</p>
+      <button class="btn btn-secondary btn-block" type="button">View Available Labs</button>
+    </section>
+  </main>
+
+  <footer class="site-footer simple-footer">
+    <div class="container footer-grid">
+      <p>Need help? Email us at <a href="mailto:support@labbookingsystem.com">support@labbookingsystem.com</a></p>
+      <p>© 2026 Lab Booking System</p>
+    </div>
+  </footer>
+</body>
+</html>
